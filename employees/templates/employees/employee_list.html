@@ -1,0 +1,28 @@
+{% extends 'employees/base.html' %}
+
+{% block content %}
+<h1>Employee List</h1>
+
+{% if employees %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Email</th>
+        <th>Department</th>
+    </tr>
+
+    {% for emp in employees %}
+    <tr>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.role }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.department }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No employees added yet.</p>
+{% endif %}
+
+{% endblock %}
